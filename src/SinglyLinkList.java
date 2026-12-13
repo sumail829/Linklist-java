@@ -43,12 +43,32 @@ public class SinglyLinkList{
         size++;
     }
 
+    public void lastNode(int data) {
+
+        Node newNode = new Node(data, null);
+
+        if (head == null) {
+            head = newNode;
+        } else {
+            Node temp = head;
+
+            while (temp.next != null) {
+                temp = temp.next;
+            }
+
+            temp.next = newNode;
+        }
+
+        size++;
+    }
+
 
     public static void main(String[] args) {
 
         SinglyLinkList list = new SinglyLinkList();
         list.createList();
         list.firstNode(50);
+        list.lastNode(60);
         list.display();
 
     }
