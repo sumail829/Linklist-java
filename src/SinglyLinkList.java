@@ -44,23 +44,40 @@ public class SinglyLinkList{
     }
 
     public void lastNode(int data) {
-
         Node newNode = new Node(data, null);
-
         if (head == null) {
             head = newNode;
         } else {
             Node temp = head;
-
             while (temp.next != null) {
                 temp = temp.next;
             }
-
             temp.next = newNode;
         }
-
         size++;
     }
+
+    // insert element at any position
+    public void elementAtPos(int data,int pos){
+
+        if (pos < 0 || pos > size) {
+            System.out.println("Invalid position");
+            return;
+        }
+        if (pos == 0) {
+            firstNode(data);
+            return;
+        }
+       Node temp=head;
+       for(int i=0;i<pos-1;i++){
+           temp=temp.next;
+
+       }
+        Node newNode = new Node(data,  temp.next);
+        temp.next=newNode;
+        size++;
+    }
+
 
 
     public static void main(String[] args) {
@@ -69,6 +86,7 @@ public class SinglyLinkList{
         list.createList();
         list.firstNode(50);
         list.lastNode(60);
+        list.elementAtPos(90,2);
         list.display();
 
     }
