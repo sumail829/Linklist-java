@@ -78,7 +78,27 @@ public class SinglyLinkList{
         size++;
     }
 
+    public void deleteAtPos(int pos) {
+        if(pos>=size  || pos < 0 ){
+            System.out.print("Invalid postion");
+            return;
+        }
+        if (pos == 0) {
+            head = head.next;
+            size--;
+            return;
+        }
 
+        Node temp=head;
+
+        for(int i=0;i<pos-1;i++){
+            temp=temp.next;
+        }
+
+        temp.next=temp.next.next;
+        size--;
+
+    }
 
     public static void main(String[] args) {
 
@@ -86,7 +106,11 @@ public class SinglyLinkList{
         list.createList();
         list.firstNode(50);
         list.lastNode(60);
+
         list.elementAtPos(90,2);
+        list.display();
+        list.deleteAtPos(2);
+        System.out.println(" ");
         list.display();
 
     }
