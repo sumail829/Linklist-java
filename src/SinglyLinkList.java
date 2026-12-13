@@ -30,12 +30,27 @@ public class SinglyLinkList{
        }
     }
 
+    //Insert Element in the beginning of the link list
+
+
+    public void firstNode(int data){
+//        if(Node==null){
+//            return;
+//        }
+
+
+        head=new Node(data,head);
+        size++;
+    }
+
 
     public static void main(String[] args) {
 
         SinglyLinkList list = new SinglyLinkList();
         list.createList();
+        list.firstNode(50);
         list.display();
+
     }
 
 
