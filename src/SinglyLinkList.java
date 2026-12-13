@@ -100,17 +100,36 @@ public class SinglyLinkList{
 
     }
 
+    public void reverse(){
+        Node prev=null;
+        Node current=head;
+
+       while(current!=null){
+           Node next=current.next;
+           current.next=prev;
+           prev=current;
+           current=next;
+
+       }
+        head=prev;
+    }
+
+
+
     public static void main(String[] args) {
 
         SinglyLinkList list = new SinglyLinkList();
         list.createList();
+        list.display();
         list.firstNode(50);
         list.lastNode(60);
 
         list.elementAtPos(90,2);
         list.display();
+        list.reverse();
         list.deleteAtPos(2);
         System.out.println(" ");
+
         list.display();
 
     }
