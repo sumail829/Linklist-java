@@ -114,6 +114,68 @@ public class SinglyLinkList{
         head=prev;
     }
 
+    public void findMiddle() {
+
+        Node slow = head;
+        Node fast = head;
+
+        while (fast != null && fast.next != null) {
+
+            slow = slow.next;
+            fast = fast.next.next;
+        }
+
+        if (slow != null) {
+            System.out.println("Middle: " + slow.data);
+        }
+    }
+
+    public boolean hasCycle() {
+
+        Node slow = head;
+        Node fast = head;
+
+        while (fast != null && fast.next != null) {
+
+            slow = slow.next;
+            fast = fast.next.next;
+
+            if (slow == fast) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    public Node mergeLists(Node list1, Node list2) {
+
+        Node dummy = new Node(0, null);
+        Node current = dummy;
+
+        while (list1 != null && list2 != null) {
+
+            if (list1.data <= list2.data) {
+                current.next = list1;
+                list1 = list1.next;
+            } else {
+                current.next = list2;
+                list2 = list2.next;
+            }
+
+            current = current.next;
+        }
+
+        if (list1 != null) {
+            current.next = list1;
+        }
+
+        if (list2 != null) {
+            current.next = list2;
+        }
+
+        return dummy.next;
+    }
 
 
     public static void main(String[] args) {
@@ -129,6 +191,8 @@ public class SinglyLinkList{
         list.reverse();
         list.deleteAtPos(2);
         System.out.println(" ");
+        list.findMiddle();
+        list.hasCycle();
 
         list.display();
 
