@@ -186,6 +186,23 @@ public class SinglyLinkList{
         list.firstNode(50);
         list.lastNode(60);
 
+        System.out.println(" ");
+        Node a4 = new Node(15, null);
+        Node a3 = new Node(10, a4);
+        Node a2 = new Node(5, a3);
+        Node a1 = new Node(4, a2);
+
+        Node b4 = new Node(99, null);
+        Node b3 = new Node(48, b4);
+        Node b2 = new Node(11, b3);
+        Node b1 = new Node(7, b2);
+        Node mergedHead = list.mergeLists(a1, b1);
+        Node temp = mergedHead;
+
+        while (temp != null) {
+            System.out.print(temp.data + " ");
+            temp = temp.next;
+        }
         list.elementAtPos(90,2);
         list.display();
         list.reverse();
